@@ -111,6 +111,7 @@
               <th scope="col">S.No:</th>
               <th scope="col">Title</th>
               <th scope="col">Description</th>
+              <th scope="col">Date:</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
@@ -119,23 +120,26 @@
               <th scope="row">1</th>
               <td>Hello</td>
               <td>WhatsUp Man</td>
+              <td>some</td>
               <td><button class="btn btn-primary">Delete</button></td>
             </tr>
           </tbody>
         </table>
         <script>
           function getAndUpdate() {
+            const newDate = new Date();
+            const date = newDate.toString().split(" ")[1]+" / "+newDate.toString().split(" ")[2]+" / "+newDate.toString().split(" ")[3];
             console.log("Updating List...");
             ti = document.getElementById("title").value;
             des = document.getElementById("description").value;
             if (localStorage.getItem("itemsJson") == null) {
               itemJsonArray = [];
-              itemJsonArray.push([ti, des]);
+              itemJsonArray.push([ti, des,date]);
               localStorage.setItem("itemsJson", JSON.stringify(itemJsonArray));
             } else {
               itemJsonArrayStr = localStorage.getItem("itemsJson");
               itemJsonArray = JSON.parse(itemJsonArrayStr);
-              itemJsonArray.push([ti, des]);
+              itemJsonArray.push([ti, des,date]);
               localStorage.setItem("itemsJson", JSON.stringify(itemJsonArray));
             }
             update();
@@ -157,6 +161,7 @@
                     <th scope="row">${index + 1}</th>
                     <td>${element[0]}</td>
                     <td>${element[1]}</td>
+                    <td>${element[2]}</td>
                     <td><button class="btn btn-primary" onclick="deleted(${index})">Delete</button></td>
                     </tr>`;
             });
